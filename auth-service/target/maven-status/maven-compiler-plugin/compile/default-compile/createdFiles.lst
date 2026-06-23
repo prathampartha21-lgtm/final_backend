@@ -1,0 +1,11 @@
+com\libraryplus\authservice\dto\UserDTO.class
+com\libraryplus\authservice\dto\LoginRequest.class
+com\libraryplus\authservice\dto\PasswordResetOtpRequest.class
+com\libraryplus\authservice\client\NotificationClient.class
+com\libraryplus\authservice\AuthServiceApplication.class
+com\libraryplus\authservice\dto\PasswordResetConfirmRequest.class
+com\libraryplus\authservice\util\JwtUtil.class
+com\libraryplus\authservice\client\UserClient.class
+com\libraryplus\authservice\service\AuthServiceImpl$OtpRecord.class
+com\libraryplus\authservice\dto\PasswordResetRequest.class
+com\libraryplus\authservice\controller\AuthController.class

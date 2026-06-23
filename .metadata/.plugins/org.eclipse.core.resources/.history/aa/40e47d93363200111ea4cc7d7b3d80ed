@@ -1,0 +1,42 @@
+package com.libraryplus.authservice.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.libraryplus.authservice.client.UserClient;
+import com.libraryplus.authservice.dto.LoginRequest;
+import com.libraryplus.authservice.dto.UserDTO;
+import com.libraryplus.authservice.util.JwtUtil;
+
+@RestController
+@RequestMapping("/auth")
+public class AuthController {
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    @Autowired
+    private UserClient userClient;
+
+    private BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+    
+    @PostMapping("/login")
+    public String login(@RequestBody LoginRequest request) {
+
+        UserDTO user = userClient.getUserByEmail(request.getEmail());
+
+        if (user == null) {
+            throw new RuntimeException("User not found");
+        }
+
+        if (!encoder.matches(request.getPassword(), user.getPassword())) {
+            throw new RuntimeException("Invalid password");
+        }
+
+        return jwtUtil.generateToken(user.getName()+user.getEmail()+user.getPassword());
+    }
+}
